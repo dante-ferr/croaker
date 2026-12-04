@@ -4,6 +4,8 @@ import * as authController from "../controllers/authController.js";
 
 const router = express.Router();
 
+router.get("/", (req, res) => res.redirect("/new"));
+
 router.get("/user/:nickname/:userPage?", viewsController.getUserPage);
 
 router.get("/search/users/:keyword", viewsController.getUserSearch);

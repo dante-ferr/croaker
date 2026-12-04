@@ -20,7 +20,7 @@
     "type": "git"
   },
   "keywords": ["twitter", "social media"],
-  "author": "aaroneye",
+  "author": "Dante Teles Ferreira",
   "license": "ISC",
   "devDependencies": {
     "eslint": "^8.35.0",

@@ -61,5 +61,9 @@ posting croaks, feed with lazy loading, likes, profiles, following, and user/cro
 Croaker was written in 2023 by Dante Teles Ferreira while he was in high school, as a
 student of the Técnico em Informática integrado course at IFBA Campus Seabra (2022–2024).
 In 2026 it got a one-command Docker setup and a few small fixes to its original quirks
-(the `/` route returning 404, a leftover page title, a 20-character croak limit and the
-`package.json` author field).
+(the `/` route returning 404, a leftover page title, a 20-character croak limit, a server-side
+length check that counted HTML-escaped characters, and the `package.json` author field).
+
+The original code (February–April 2023) was written essentially by hand. AI assistance
+was minimal, at most the occasional question to the early ChatGPT, and no AI agents or
+coding agents were used; they did not exist yet.

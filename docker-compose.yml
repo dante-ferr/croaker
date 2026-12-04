@@ -1,0 +1,47 @@
+name: croaker
+
+services:
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-shot job: inserts demo users/croaks into an empty database.
+  seed:
+    build: .
+    image: croaker-app:local
+    command: ["node", "scripts/seed.mjs"]
+    environment: &app-env
+      NODE_ENV: development
+      PORT: "3000"
+      # Local dev-only values; the app replaces "<PASSWORD>" in DATABASE with DATABASE_PASSWORD.
+      DATABASE: mongodb://mongo:27017/croaker
+      DATABASE_PASSWORD: dev-unused
+      JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-jwt-secret-change-me}
+      JWT_EXPIRES_IN: 90d
+      JWT_COOKIE_EXPIRES_IN: "90"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  app:
+    build: .
+    image: croaker-app:local
+    restart: unless-stopped
+    environment: *app-env
+    ports:
+      - "${CROAKER_PORT:-3000}:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  mongo-data:

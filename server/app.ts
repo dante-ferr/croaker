@@ -15,6 +15,8 @@ import getLoggedUser from "./utils/getLoggedUser.js";
 import viewRouter from "./routes/viewRoutes.js";
 import userRouter from "./routes/userRoutes.js";
 import croakRouter from "./routes/croakRoutes.js";
+import checkCroakLength from "./utils/checkCroakLength.js";
+import config from "./config/global-config.json" assert { type: "json" };
 import configRouter from "./routes/configRoutes.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -64,6 +66,9 @@ const limiter = rateLimit({
   message: "Too many requests from this IP, please try again in an hour!",
 });
 //app.use("/api", limiter);
+
+// Validate croak length on the original text, before xss-clean escapes "<"
+app.post("/api/v1/croaks/croak", checkCroakLength(config.croakMaximumLength));
 
 // Data Sanitization
 app.use(xss());

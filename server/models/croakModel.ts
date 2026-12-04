@@ -1,5 +1,6 @@
 //@ts-nocheck
 import mongoose from "mongoose";
+import { unescapeSanitized } from "./../utils/croakLength.js";
 import config from "./../config/global-config.json" assert { type: "json" };
 const { croakMaximumLength } = config;
 
@@ -11,10 +12,12 @@ const croakSchema = new mongoose.Schema({
   text: {
     type: String,
     required: [true, "Please write something"],
-    maxlength: [
-      croakMaximumLength,
-      `Croaks can have at most ${croakMaximumLength} characters`,
-    ],
+    // Count the text as typed: xss-clean has already turned "<" into "&lt;"
+    validate: {
+      validator: (text: string) =>
+        unescapeSanitized(text).length <= croakMaximumLength,
+      message: `Croaks can have at most ${croakMaximumLength} characters`,
+    },
     minLength: [1, `Please write something`],
   },
   likes: [

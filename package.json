@@ -14,6 +14,7 @@
     "server-install": "cd server && npm install",
     "install-all-deps": "npm i && concurrently \"npm run server-install\" \"npm run client-install\"",
     "start": "node dist/server/server.js",
+    "test": "node --test server/tests/",
     "build:server": "tsc",
     "build:client": "parcel build ./dist/client/src/index.js --out-dir ./dist/client --out-file bundle.js",
     "build": "npm run build:server && npm run build:client",

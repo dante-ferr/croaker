@@ -13,7 +13,7 @@ const croakSchema = new mongoose.Schema({
     required: [true, "Please write something"],
     maxlength: [
       croakMaximumLength,
-      `Please write something with less than ${croakMaximumLength} characters`,
+      `Croaks can have at most ${croakMaximumLength} characters`,
     ],
     minLength: [1, `Please write something`],
   },

@@ -46,7 +46,7 @@ export default class FormView {
       const currentLength = formField.value.length;
       currentLengthElement.textContent = String(currentLength);
 
-      if (currentLength == 0 || currentLength >= maxLength) {
+      if (currentLength == 0 || currentLength > maxLength) {
         counterElement.classList.add("invalid-length");
         this.disableSubmit();
       } else {

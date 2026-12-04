@@ -1,6 +1,6 @@
 .PHONY: run up down logs seed clean
 
-# Build and start Croaker + MongoDB (foreground). Open http://localhost:3000/new
+# Build and start Croaker + MongoDB (foreground). Open http://localhost:3000
 run:
 	docker compose up --build
 
